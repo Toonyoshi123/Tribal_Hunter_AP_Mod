@@ -11,13 +11,25 @@ Tribal Hunter Base Development:
   # Maximum capacity means unlocking 1700 capacity.
   goals: [true_final_boss]
   goal_requirement: all  # all or any
-  starting_statue: village  # village, pl4, or random
+  # Village remains the default. Use random for a seeded choice of 14 statues.
+  # Ancient Path statues are excluded; final-story Village is not a second entry.
+  # Fixed choices: village, pl4, beach_resort, castle_balcony, crystal_pig_mines,
+  # ghost_cemetery, ghost_city_path, jungle2, mountain4, mountain10, mountain14,
+  # pl9, pl_hive_shrine, pl_pighideout1.
+  starting_statue: village
   logic: standard
 
   # Main unlocks, boss chests, finite shops and Kitora rewards are always checks.
   # Turning a pool off restores its native behavior.
   mushroom_shuffle: true
   chest_shuffle: true
+  # Adds 458 pots, boxes, barrels, honey containers and food shelves.
+  # One check per container; native food/coin drops are replaced.
+  breakable_sanity: false
+  # Optional enemy randomizer; off unless explicitly enabled.
+  enemy_shuffle: false
+  # One check per placed enemy; independent of enemy_shuffle.
+  enemy_checks: false
   flight_statue_shuffle: true
   ability_shuffle: true
   fox_training_unlocks: shuffled  # shuffled or vanilla_bosses
